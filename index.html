@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мост Telegram ↔ MAX | Чат подъезда</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+            color: white;
+            padding: 30px 30px 20px;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        nav {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e9ecef;
+            padding: 0 20px;
+        }
+        
+        nav a {
+            display: inline-block;
+            padding: 16px 20px;
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        
+        nav a:hover {
+            color: #2AABEE;
+            border-bottom-color: #2AABEE;
+        }
+        
+        nav a.active {
+            color: #2AABEE;
+            border-bottom-color: #2AABEE;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: #2c3e50;
+        }
+        
+        p {
+            margin-bottom: 16px;
+        }
+        
+        ul, ol {
+            margin: 12px 0 16px 24px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .feature-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #2AABEE;
+        }
+        
+        .feature-box h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2AABEE;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #2AABEE;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .contact {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .date {
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            header { padding: 20px; }
+            nav { flex-wrap: wrap; padding: 0 10px; }
+            nav a { padding: 12px 12px; font-size: 13px; }
+            .content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 Мост Telegram ↔ MAX</h1>
+            <p>Техническое приложение для синхронизации чата подъезда</p>
+        </header>
+        
+        <nav>
+            <a href="#app" class="nav-link active" data-page="app">Приложение</a>
+            <a href="#privacy" class="nav-link" data-page="privacy">Политика конфиденциальности</a>
+            <a href="#terms" class="nav-link" data-page="terms">Условия использования</a>
+        </nav>
+        
+        <div class="content">
+            <!-- Страница: Приложение -->
+            <div id="app" class="page active">
+                <h2>📱 О приложении</h2>
+                
+                <p>Это техническое приложение-бот, созданное для синхронизации сообщений между группой жильцов в Telegram и группой в мессенджере MAX. Бот работает как «мост», обеспечивая единое пространство для общения всех жителей подъезда, независимо от того, каким мессенджером они пользуются.</p>
+                
+                <div class="feature-box">
+                    <h4>🔄 Как это работает</h4>
+                    <ol style="margin-bottom: 0;">
+                        <li>Житель регистрируется через основного бота в Telegram (указывает ФИО, номер квартиры, этаж, телефон).</li>
+                        <li>После одобрения администратором житель получает ссылки на оба чата (Telegram и MAX).</li>
+                        <li>Данное приложение (мост) технически дублирует сообщения из Telegram в MAX и обратно в реальном времени.</li>
+                    </ol>
+                </div>
+                
+                <h3>⚙️ Функции бота-моста</h3>
+                <ul>
+                    <li><span class="badge">Текст</span> Пересылка текстовых сообщений между группами</li>
+                    <li><span class="badge">Медиа</span> Пересылка фотографий и документов</li>
+                    <li><span class="badge">Участники</span> Уведомления о вступлении новых участников (опционально)</li>
+                    <li><span class="badge">Без рекламы</span> Чистая пересылка без дополнительных пометок и рекламы</li>
+                </ul>
+                
+                <div class="contact">
+                    <h3>📞 Контактная информация</h3>
+                    <p><strong>Разработчик:</strong> Администратор дома<br>
+                    <strong>Связь:</strong> Через администратора чата подъезда в Telegram или MAX</p>
+                    <p class="date">Версия приложения: 1.0.0 | Обновлено: 10 апреля 2026</p>
+                </div>
+            </div>
+            
+            <!-- Страница: Политика конфиденциальности -->
+            <div id="privacy" class="page">
+                <h2>🔒 Политика конфиденциальности</h2>
+                <p class="date">Дата последнего обновления: 10 апреля 2026</p>
+                
+                <h3>1. Сбор данных</h3>
+                <p>Бот-мост («Приложение») <strong>не собирает и не хранит</strong> персональные данные пользователей на своих серверах.</p>
+                <ul>
+                    <li><strong>Telegram:</strong> Приложение получает только ID чата и текст/медиа сообщений для технической пересылки.</li>
+                    <li><strong>MAX:</strong> Приложение получает только ID чата и текст/медиа сообщений для технической пересылки.</li>
+                    <li><strong>Регистрационные данные (ФИО, квартира, телефон):</strong> Собираются и хранятся <strong>исключительно</strong> отдельным ботом-регистратором на стороне Администратора дома. Данное приложение-мост не имеет доступа к этой информации.</li>
+                </ul>
+                
+                <h3>2. Использование данных</h3>
+                <p>Данные (сообщения) используются исключительно для обеспечения функции «Мост» — мгновенной пересылки сообщений между связанными группами. Сообщения не анализируются, не передаются третьим лицам и не используются в рекламных целях.</p>
+                
+                <h3>3. Хранение данных</h3>
+                <p>Приложение работает в режиме реального времени (проксирование). История сообщений не сохраняется в базе данных приложения. Логи работы (техническая информация об ошибках) хранятся не более 7 дней и удаляются автоматически.</p>
+                
+                <h3>4. Безопасность</h3>
+                <p>Приложение использует только официальные API платформ Telegram и MAX. Все соединения защищены шифрованием HTTPS/TLS.</p>
+                
+                <h3>5. Контакты</h3>
+                <p>По всем вопросам, связанным с обработкой данных в рамках вашего дома, обращайтесь к администратору дома через чат подъезда.</p>
+            </div>
+            
+            <!-- Страница: Условия использования -->
+            <div id="terms" class="page">
+                <h2>📋 Условия использования (Terms of Service)</h2>
+                <p class="date">Дата последнего обновления: 10 апреля 2026</p>
+                
+                <h3>1. Предмет соглашения</h3>
+                <p>Настоящее Приложение («Бот-мост») предоставляется исключительно для внутреннего пользования жителями конкретного подъезда/дома и не является публичным сервисом.</p>
+                
+                <h3>2. Права и обязанности</h3>
+                <ul>
+                    <li><strong>Пользователь</strong> соглашается с тем, что все его сообщения, отправленные в связанный чат (Telegram или MAX), будут автоматически продублированы в параллельный чат.</li>
+                    <li><strong>Администратор</strong> имеет право в любой момент отключить мост для проведения технических работ или модерации.</li>
+                    <li>Пользователь обязуется соблюдать правила поведения, установленные в чате дома.</li>
+                </ul>
+                
+                <h3>3. Ограничение ответственности</h3>
+                <p>Приложение не несет ответственности за содержание сообщений пользователей. Приложение является лишь техническим инструментом («трубой») для связи двух мессенджеров. Администрация дома оставляет за собой право на модерацию контента в соответствии с правилами чата.</p>
+                
+                <h3>4. Запрещенный контент</h3>
+                <p>Запрещена пересылка через мост следующих материалов:</p>
+                <ul>
+                    <li>Спам и массовые рассылки</li>
+                    <li>Материалы порнографического характера</li>
+                    <li>Призывы к насилию и разжигание ненависти</li>
+                    <li>Оскорбления и травля участников</li>
+                    <li>Иные материалы, запрещенные законодательством РФ и правилами платформ Telegram и MAX</li>
+                </ul>
+                <p>В случае нарушения пользователь может быть исключен из чата дома.</p>
+                
+                <h3>5. Изменение условий</h3>
+                <p>Администратор оставляет за собой право изменять настоящие условия использования. Актуальная версия всегда доступна по данной ссылке.</p>
+                
+                <h3>6. Заключительные положения</h3>
+                <p>Используя Приложение (находясь в группе с ботом), вы автоматически соглашаетесь с данными условиями.</p>
+            </div>
+        </div>
+        
+        <footer>
+            © 2026 Чат подъезда. Техническое приложение «Мост Telegram ↔ MAX».
+        </footer>
+    </div>
+    
+    <script>
+        // Навигация между страницами с сохранением хэша в URL
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = {
+            app: document.getElementById('app'),
+            privacy: document.getElementById('privacy'),
+            terms: document.getElementById('terms')
+        };
+        
+        function showPage(pageId) {
+            // Скрываем все страницы
+            Object.values(pages).forEach(page => page.classList.remove('active'));
+            // Убираем active со всех ссылок
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Показываем нужную страницу
+            pages[pageId].classList.add('active');
+            
+            // Подсвечиваем нужную ссылку
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            
+            // Обновляем хэш в URL
+            window.location.hash = pageId;
+        }
+        
+        // Обработчики кликов по навигации
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+        // При загрузке страницы проверяем хэш в URL
+        const hash = window.location.hash.slice(1);
+        if (hash && pages[hash]) {
+            showPage(hash);
+        }
+    </script>
+</body>
+</html>
